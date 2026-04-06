@@ -1,0 +1,14 @@
+{
+  "extends": "../../packages/config/tsconfig/base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "paths": {
+      "@analytics/db": ["../../packages/db/src/index.ts"],
+      "@analytics/billing": ["../../packages/billing/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*", "../../packages/db/src/**/*", "../../packages/billing/src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

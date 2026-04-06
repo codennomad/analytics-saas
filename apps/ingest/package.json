@@ -1,0 +1,33 @@
+{
+  "name": "@analytics/ingest",
+  "version": "0.0.1",
+  "private": true,
+  "description": "High-throughput event ingestion service",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@analytics/billing": "workspace:*",
+    "@analytics/db": "workspace:*",
+    "@fastify/cors": "^10.0.2",
+    "@fastify/helmet": "^13.0.1",
+    "@fastify/rate-limit": "^10.2.2",
+    "bcrypt": "^5.1.1",
+    "drizzle-orm": "^0.38.3",
+    "fastify": "^5.2.1",
+    "geoip-lite": "^1.4.10",
+    "ioredis": "^5.4.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@analytics/config": "workspace:*",
+    "@types/bcrypt": "^5.0.2",
+    "@types/geoip-lite": "^1.4.4",
+    "@types/node": "^22.10.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

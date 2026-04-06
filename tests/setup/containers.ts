@@ -19,6 +19,18 @@ export function getDb(): NodePgDatabase<typeof schema> {
   return _db;
 }
 
+export function getRedisUrl(): string {
+  const url = process.env['REDIS_URL'];
+  if (!url) throw new Error('REDIS_URL not set — containers not started yet');
+  return url;
+}
+
+export function getClickHouseUrl(): string {
+  const url = process.env['CLICKHOUSE_URL'];
+  if (!url) throw new Error('CLICKHOUSE_URL not set — containers not started yet');
+  return url;
+}
+
 async function runPgMigrations(pool: Pool): Promise<void> {
   const migrationSql = readFileSync(
     resolve(__dirname, '../../packages/db/migrations/001_initial_schema.sql'),
