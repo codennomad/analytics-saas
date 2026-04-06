@@ -1,0 +1,22 @@
+{
+  "name": "@analytics/alerts",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Alert condition evaluator for analytics-saas",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@analytics/db": "workspace:*"
+  },
+  "devDependencies": {
+    "@analytics/config": "workspace:*",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@analytics/rbac",
+  "version": "0.0.1",
+  "private": true,
+  "description": "RBAC — Role-Based Access Control for analytics-saas",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@analytics/config": "workspace:*",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

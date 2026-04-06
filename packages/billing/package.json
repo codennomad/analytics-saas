@@ -1,0 +1,24 @@
+{
+  "name": "@analytics/billing",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Billing domain: quota management, Stripe integration",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@analytics/db": "workspace:*",
+    "stripe": "^17.5.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@analytics/config": "workspace:*",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
