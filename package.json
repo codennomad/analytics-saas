@@ -22,7 +22,13 @@
   },
   "devDependencies": {
     "@analytics/config": "workspace:*",
+    "@testcontainers/postgresql": "^10.22.0",
+    "@testcontainers/redis": "^10.22.0",
+    "drizzle-orm": "^0.38.3",
+    "pg": "^8.13.3",
+    "@types/pg": "^8.11.11",
     "prettier": "^3.3.3",
+    "testcontainers": "^10.22.0",
     "turbo": "^2.3.3",
     "typescript": "^5.7.2",
     "vite-tsconfig-paths": "^6.1.1",

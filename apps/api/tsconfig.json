@@ -1,0 +1,17 @@
+{
+  "extends": "../../packages/config/tsconfig/base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "paths": {
+      "@analytics/db": ["../../packages/db/src/index.ts"],
+      "@analytics/billing": ["../../packages/billing/src/index.ts"],
+      "@analytics/rbac": ["../../packages/rbac/src/index.ts"],
+      "@analytics/alerts": ["../../packages/alerts/src/index.ts"],
+      "@analytics/sdk": ["../../packages/sdk/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*", "../../packages/db/src/**/*", "../../packages/rbac/src/**/*", "../../packages/billing/src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -15,6 +15,7 @@ export const PERMISSIONS = {
   'member:invite': ['owner', 'admin'],
   'member:remove': ['owner'],
   'alert:manage': ['owner', 'admin', 'editor'],
+  'settings:manage': ['owner', 'admin'],
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof PERMISSIONS;

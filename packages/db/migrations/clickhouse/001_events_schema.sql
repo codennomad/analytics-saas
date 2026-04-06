@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS events (
   browser             LowCardinality(String),
   browser_version     String,
   os                  LowCardinality(String),
-  device_type         LowCardinality(Enum8('desktop'=1,'mobile'=2,'tablet'=3,'bot'=4,'unknown'=5)),
+  device_type         LowCardinality(String),
   referrer            String CODEC(ZSTD(3)),
   url                 String CODEC(ZSTD(3)),
 
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS events (
 ) ENGINE = MergeTree()
 PARTITION BY (toYYYYMM(event_at))
 ORDER BY (organization_id, project_id, event_at, event_type)
-TTL event_at + INTERVAL 90 DAY DELETE
+TTL toDateTime(event_at) + INTERVAL 90 DAY DELETE
 SETTINGS index_granularity = 8192, allow_nullable_key = 1;
 
 -- Materialized view: hourly aggregates for dashboard performance
