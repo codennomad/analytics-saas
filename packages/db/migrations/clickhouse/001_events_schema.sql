@@ -4,7 +4,7 @@
 CREATE TABLE IF NOT EXISTS events (
   organization_id     UUID,
   project_id          UUID,
-  event_id            UUID DEFAULT generateUUIDv4(),
+  event_id            String,
   event_type          LowCardinality(String),
   anonymous_id        String,
   user_id             Nullable(String),
