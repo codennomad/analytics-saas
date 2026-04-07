@@ -1,7 +1,7 @@
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 import { eq, and, isNull } from 'drizzle-orm';
-import { projects, apiKeys } from '@analytics/db/schema';
+import { projects, apiKeys } from '@analytics/db';
 import { publicProcedure, protectedProcedure, router } from '../trpc';
 import bcrypt from 'bcrypt';
 import { randomBytes } from 'crypto';
