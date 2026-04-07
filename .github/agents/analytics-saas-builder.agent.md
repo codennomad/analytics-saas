@@ -169,7 +169,7 @@ Toda feature implementada deve ter ao menos um test case correspondente no arqui
 | Part 2.2 | Ingest — geo, auth, quota, dedup, batch | ✅ 6/6 | `d8260f2` |
 | Part 2.3 | Analytics — timeseries hour/day, filtros | ✅ 4/4 | `004d8e8` |
 | Part 2.4 | Billing — webhook, idempotência, sig | ✅ 3/3 | `004d8e8` |
-| Part 3 | E2E Playwright (requer apps/web) | ❌ pendente | — |
+| Part 3 | E2E Playwright — 12 testes (chromium + mobile) | ✅ 12/12 | `f495ed0` |
 | Part 4 | Performance k6 (1000/5000 RPS) | ❌ pendente | — |
 | Part 5 | Segurança OWASP Top 10 | ❌ pendente | — |
 | Part 6 | Caos — Toxiproxy, circuit breaker | ❌ pendente | — |
