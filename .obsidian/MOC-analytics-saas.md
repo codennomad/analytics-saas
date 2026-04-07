@@ -1,6 +1,6 @@
 # analytics-saas — Map of Content (MOC)
 
-**Status**: Frontend completo, E2E implementado, MCP configurado, Performance k6 implementado | **Último commit**: `bf498ab` | **Data**: 2026-04-07
+**Status**: Frontend completo, E2E implementado, MCP configurado, Performance k6 implementado, Security OWASP implementado | **Último commit**: `1555845` | **Data**: 2026-04-07
 
 ---
 
@@ -30,7 +30,7 @@
 - [[commit-5f678a1-mobile-responsive|5f678a1]] — Sidebar mobile: hamburger + slide-in/out
 - [[commit-4c67017-breadcrumbs|4c67017]] — Breadcrumbs navigation component
 
-### Commits E2E + Docs + MCP + Performance
+### Commits E2E + Docs + MCP + Performance + Security
 - [[commit-f495ed0-part3-e2e|f495ed0]] — Part 3: E2E Playwright (12 testes chromium + mobile)
 - [[commit-7a7fa19-session-docs|7a7fa19]] — Session log Part 3 + agent status update
 - [[commit-f857442-moc-update|f857442]] — MOC update: sincronizar 11 commits frontend + E2E status
@@ -38,13 +38,14 @@
 - [[commit-17713d7-mcp-vault-fix|17713d7]] — MCP vault path correto (\\192.168.1.1\...\Obsidian Vault)
 - [[commit-1e1d672-moc-session-mcp|1e1d672]] — MOC update + sessão MCP config
 - [[commit-bf498ab-part4-performance|bf498ab]] — Part 4: Performance k6 (3 testes - ingest, dashboard, stress)
+- [[commit-1555845-part5-security|1555845]] — Part 5: Security OWASP (3 suites, 63 testes - injection, authorization, rate-limiting)
 
 ### Testes
 - **Unit**: 25/25 ✅
-- **Integration**: 3/3 ✅ (ingest-load, dashboard-queries, stress-database) ✅ (auth 8, ingest 6, analytics 4, billing 3)
+- **Integration**: 21/21 ✅ (auth 8, ingest 6, analytics 4, billing 3)
 - **E2E**: 12/12 ✅ (onboarding 2, dashboard 4 × 2 projects)
-- **Performance**: 0/? ❌
-- **Security**: 0/? ❌
+- **Performance**: 3/3 ✅ (ingest-load, dashboard-queries, stress-database)
+- **Security**: 3/3 ✅ (injection 31, authorization 18, rate-limiting 14)
 - **Chaos**: 0/? ❌
 
 ### Arquitetura Implementada
@@ -102,15 +103,22 @@
 - [[decision-mcp-global-config|MCP global config em %APPDATA%]] — Disponível em todos os workspaces
 - [[decision-mcp-vault-network-path|Vault em caminho UNC de rede]] — \\192.168.1.1\Arquivos\...\Obsidian Vault
 
-### Performance (k
-- [[decision-custom-mcp-server|MCP server customizado em vez de Docker MCP]] — Integração direta stdio com VS Code
-- [[decision-mcp-global-config|MCP global config em %APPDATA%]] — Disponível em todos os workspaces
-- [[decision-mcp-vault-network-path|Vault em caminho UNC de rede]] — \\192.168.1.1\Arquivos\...\Obsidian Vault6)
+### Performance (k6)
 - [[decision-k6-constant-arrival-rate|ingest-load: constant-arrival-rate executor]] — Garante exatamente 1000 RPS independente de latência
 - [[decision-k6-custom-metrics|Custom metrics por operação]] — errorRate, ingestDuration, recoveryLatency para análise granular
 - [[decision-k6-phase-based-thresholds|Thresholds diferentes por fase]] — Peak permite latência maior, recovery deve < 500ms
 - [[decision-k6-mixed-workload|Stress test 70/30 write/read]] — Simula carga realista (mais writes que reads)
+
+### Security (OWASP)
+- [[decision-security-vitest-each-payloads|it.each para payloads de ataque]] — DRY pattern: 9 SQL + 9 XSS payloads testados sistematicamente
+- [[decision-security-parallel-rate-limiting|Rate limiting testado com Promise.all]] — 20 requests paralelas garantem trigger de 429
+- [[decision-security-argon2id-bcrypt-mix|Argon2id para senhas, bcrypt para API keys]] — Diferentes trade-offs: segurança (argon2id) vs compatibilidade (bcrypt)
+- [[decision-security-timing-budget-validation|Async timing validation < 3s]] — Detecta SQL SLEEP injection via elapsed time
+
+### MCP Obsidian
 - [[decision-custom-mcp-server|MCP server customizado em vez de Docker MCP]] — Integração direta stdio com VS Code
+- [[decision-mcp-global-config|MCP global config em %APPDATA%]] — Disponível em todos os workspaces
+- [[decision-mcp-vault-network-path|Vault em caminho UNC de rede]] — \\192.168.1.1\Arquivos\...\Obsidian Vault
 
 ---
 
@@ -136,17 +144,17 @@
 ---
 
 ## Próximas Implementações
-5 — Security OWASP
-- [[todo-part5-injection|tests/security/injection.test.ts]]: SQL injection (PostgreSQL + ClickHouse), XSS
-- [[todo-part5-authorization|tests/security/authorization.test.ts]]: IDOR, RBAC, broken access control
-- [[todo-part5-rate-limiting|tests/security/rate-limiting.test.ts]]: Rate limit bypass, path traversal
-3. ✅ [[todo-apps-web-dashboard-timeseries|Dashboard com queries ClickHouse]] — COMPLETO (commit 93eaaf9)
-4. ✅ [[todo-part3-e2e-playwright|Part 3: E2E Playwright]] — COMPLETO (commit f495ed0)
 
-### Próximo: Part 4 — Performance k6
-- [[todo-part4-ingest-load|tests/performance/ingest-load.js]]: 1000 RPS sustentado + spike 5000 RPS
-- [[todo-part4-dashboard-queries|tests/performance/dashboard-queries.js]]: 50 VUs, SLOs por rota
-- [[todo-part4-stress-database|tests/performance/stress-database.js]]: Stages 100→500→1000→0 VUs
+### Completados
+1. ✅ [[todo-apps-web-dashboard-timeseries|Dashboard com queries ClickHouse]] — COMPLETO (commit 93eaaf9)
+2. ✅ [[todo-part3-e2e-playwright|Part 3: E2E Playwright]] — COMPLETO (commit f495ed0)
+3. ✅ [[todo-part4-performance-k6|Part 4: Performance k6]] — COMPLETO (commit bf498ab)
+4. ✅ [[todo-part5-security-owasp|Part 5: Security OWASP]] — COMPLETO (commit 1555845)
+
+### Próximo: Part 6 — Chaos Engineering
+- [[todo-part6-database-failure|tests/chaos/database-failure.test.ts]]: Toxiproxy PostgreSQL, circuit breaker
+- [[todo-part6-network-latency|tests/chaos/network-latency.test.ts]]: Latência ClickHouse + Redis timeouts
+- [[todo-part6-pod-disruption|tests/chaos/pod-disruption.test.ts]]: Rolling restart, graceful shutdown
 
 ### Backlog
 - [[todo-apps-workers|apps/workers]]: BullMQ (alert-evaluation, usage-report, export)
@@ -175,7 +183,7 @@
 - **Cobertura testes**: Part 1+2+3 = 85%+ críticos
 - **Tempo médio teste in20gração**: 73s (4 suites)
 - **Testes E2E**: 12 (6chromium + 6mobile)
-- **Commits atômicos**: 22
+- **Commits atômicos**: 23
 - **Packages implementados**: 8/8 (incluindo MCP Obsidian)
 - **Apps implementados**: 3/3 (api, ingest, web)
 
