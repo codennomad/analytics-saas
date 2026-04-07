@@ -1,0 +1,23 @@
+{
+  "name": "@analytics/mcp-obsidian",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server for Obsidian vault integration",
+  "bin": {
+    "mcp-obsidian": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "typescript": "^5.7.2"
+  }
+}
