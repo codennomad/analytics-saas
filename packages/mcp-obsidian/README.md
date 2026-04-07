@@ -81,12 +81,14 @@ Conteúdo:
       "command": "node",
       "args": ["C:\\TI\\analytics-saas\\packages\\mcp-obsidian\\dist\\index.js"],
       "env": {
-        "OBSIDIAN_VAULT_PATH": "C:\\TI\\analytics-saas\\.obsidian"
+        "OBSIDIAN_VAULT_PATH": "\\\\192.168.1.1\\Arquivos\\Usuarios\\gabriel.henrique\\Documents\\Obsidian Vault"
       }
     }
   }
 }
 ```
+
+**Vault Real**: `\\192.168.1.1\Arquivos\Usuarios\gabriel.henrique\Documents\Obsidian Vault\analytics-saas\`
 
 **Para ativar**: Recarregar o VS Code (`Ctrl+Shift+P` → "Developer: Reload Window")
 
