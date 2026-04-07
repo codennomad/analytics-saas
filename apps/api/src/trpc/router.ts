@@ -1,6 +1,7 @@
 import { router } from './trpc';
 import { authRouter } from './routers/auth';
 import { analyticsRouter } from './routers/analytics';
+import { projectsRouter } from './routers/projects';
 
 /**
  * Root tRPC router — combines all sub-routers
@@ -8,6 +9,7 @@ import { analyticsRouter } from './routers/analytics';
 export const appRouter = router({
   auth: authRouter,
   analytics: analyticsRouter,
+  projects: projectsRouter,
 });
 
 /**
