@@ -1,6 +1,6 @@
 # analytics-saas — Map of Content (MOC)
 
-**Status**: Frontend completo, E2E implementado, MCP configurado | **Último commit**: `17713d7` | **Data**: 2026-04-07
+**Status**: Frontend completo, E2E implementado, MCP configurado, Performance k6 implementado | **Último commit**: `bf498ab` | **Data**: 2026-04-07
 
 ---
 
@@ -30,16 +30,18 @@
 - [[commit-5f678a1-mobile-responsive|5f678a1]] — Sidebar mobile: hamburger + slide-in/out
 - [[commit-4c67017-breadcrumbs|4c67017]] — Breadcrumbs navigation component
 
-### Commits E2E + Docs + MCP
+### Commits E2E + Docs + MCP + Performance
 - [[commit-f495ed0-part3-e2e|f495ed0]] — Part 3: E2E Playwright (12 testes chromium + mobile)
 - [[commit-7a7fa19-session-docs|7a7fa19]] — Session log Part 3 + agent status update
 - [[commit-f857442-moc-update|f857442]] — MOC update: sincronizar 11 commits frontend + E2E status
 - [[commit-479a31c-mcp-docs|479a31c]] — MCP README: documentar configuração global
 - [[commit-17713d7-mcp-vault-fix|17713d7]] — MCP vault path correto (\\192.168.1.1\...\Obsidian Vault)
+- [[commit-1e1d672-moc-session-mcp|1e1d672]] — MOC update + sessão MCP config
+- [[commit-bf498ab-part4-performance|bf498ab]] — Part 4: Performance k6 (3 testes - ingest, dashboard, stress)
 
 ### Testes
 - **Unit**: 25/25 ✅
-- **Integration**: 21/21 ✅ (auth 8, ingest 6, analytics 4, billing 3)
+- **Integration**: 3/3 ✅ (ingest-load, dashboard-queries, stress-database) ✅ (auth 8, ingest 6, analytics 4, billing 3)
 - **E2E**: 12/12 ✅ (onboarding 2, dashboard 4 × 2 projects)
 - **Performance**: 0/? ❌
 - **Security**: 0/? ❌
@@ -100,7 +102,14 @@
 - [[decision-mcp-global-config|MCP global config em %APPDATA%]] — Disponível em todos os workspaces
 - [[decision-mcp-vault-network-path|Vault em caminho UNC de rede]] — \\192.168.1.1\Arquivos\...\Obsidian Vault
 
-### Infraestrutura
+### Performance (k
+- [[decision-custom-mcp-server|MCP server customizado em vez de Docker MCP]] — Integração direta stdio com VS Code
+- [[decision-mcp-global-config|MCP global config em %APPDATA%]] — Disponível em todos os workspaces
+- [[decision-mcp-vault-network-path|Vault em caminho UNC de rede]] — \\192.168.1.1\Arquivos\...\Obsidian Vault6)
+- [[decision-k6-constant-arrival-rate|ingest-load: constant-arrival-rate executor]] — Garante exatamente 1000 RPS independente de latência
+- [[decision-k6-custom-metrics|Custom metrics por operação]] — errorRate, ingestDuration, recoveryLatency para análise granular
+- [[decision-k6-phase-based-thresholds|Thresholds diferentes por fase]] — Peak permite latência maior, recovery deve < 500ms
+- [[decision-k6-mixed-workload|Stress test 70/30 write/read]] — Simula carga realista (mais writes que reads)
 - [[decision-custom-mcp-server|MCP server customizado em vez de Docker MCP]] — Integração direta stdio com VS Code
 
 ---
@@ -127,10 +136,10 @@
 ---
 
 ## Próximas Implementações
-
-### Prioridade Imediata
-1. ✅ [[todo-apps-web-auth-pages|Auth pages]] — COMPLETO (commit 3a13d44)
-2. ✅ [[todo-apps-api-trpc-router|tRPC router real]] — COMPLETO (6 routers)
+5 — Security OWASP
+- [[todo-part5-injection|tests/security/injection.test.ts]]: SQL injection (PostgreSQL + ClickHouse), XSS
+- [[todo-part5-authorization|tests/security/authorization.test.ts]]: IDOR, RBAC, broken access control
+- [[todo-part5-rate-limiting|tests/security/rate-limiting.test.ts]]: Rate limit bypass, path traversal
 3. ✅ [[todo-apps-web-dashboard-timeseries|Dashboard com queries ClickHouse]] — COMPLETO (commit 93eaaf9)
 4. ✅ [[todo-part3-e2e-playwright|Part 3: E2E Playwright]] — COMPLETO (commit f495ed0)
 
@@ -166,7 +175,7 @@
 - **Cobertura testes**: Part 1+2+3 = 85%+ críticos
 - **Tempo médio teste in20gração**: 73s (4 suites)
 - **Testes E2E**: 12 (6chromium + 6mobile)
-- **Commits atômicos**: 17
+- **Commits atômicos**: 22
 - **Packages implementados**: 8/8 (incluindo MCP Obsidian)
 - **Apps implementados**: 3/3 (api, ingest, web)
 
