@@ -8,6 +8,7 @@ interface User {
   name: string;
   email: string;
   organizationId: string;
+  role: string;
 }
 
 interface AuthContextType {
@@ -50,6 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         name: meData.name,
         email: meData.email,
         organizationId: meData.organizationId,
+        role: meData.role,
       });
     }
   }, [meData]);
@@ -62,7 +64,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem('accessToken', result.accessToken);
     localStorage.setItem('refreshToken', result.refreshToken);
     
-    setUser(result.user);
+    setUser({
+      id: result.user.id,
+      name: result.user.name,
+      email: result.user.email,
+      organizationId: result.user.organizationId,
+      role: result.user.role,
+    });
   };
 
   const signup = async (data: { name: string; email: string; password: string; organizationName: string }) => {
@@ -75,7 +83,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       localStorage.setItem('refreshToken', result.refreshToken);
     }
     
-    setUser(result.user);
+    setUser({
+      id: result.user.id,
+      name: result.user.name,
+      email: result.user.email,
+      organizationId: result.user.organizationId,
+      role: result.user.role,
+    });
   };
 
   const logout = async () => {
