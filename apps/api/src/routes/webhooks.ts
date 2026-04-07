@@ -49,12 +49,22 @@ export async function webhookRoutes(app: FastifyInstance): Promise<void> {
         return reply.code(200).send({ received: true, idempotent: true });
       }
 
-      // Insert idempotency record BEFORE processing (optimistic lock)
-      await db.insert(stripeWebhookEvents).values({
-        stripeEventId: event.id,
-        type: event.type,
-        processedAt: new Date(),
-      });
+      // Insert idempotency record — ON CONFLICT DO NOTHING handles concurrent duplicates
+      // Returns empty array if another concurrent request already inserted this event
+      const inserted = await db
+        .insert(stripeWebhookEvents)
+        .values({
+          stripeEventId: event.id,
+          type: event.type,
+          processedAt: new Date(),
+        })
+        .onConflictDoNothing()
+        .returning({ id: stripeWebhookEvents.id });
+
+      if (inserted.length === 0) {
+        // Concurrent duplicate — already being processed by another request
+        return reply.code(200).send({ received: true, idempotent: true });
+      }
 
       try {
         await handleStripeEvent(db, stripe, event);

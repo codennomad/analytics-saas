@@ -10,6 +10,7 @@ export default defineConfig({
       '@analytics/rbac': resolve(__dirname, 'packages/rbac/src/index.ts'),
       '@analytics/alerts': resolve(__dirname, 'packages/alerts/src/index.ts'),
       '@analytics/sdk': resolve(__dirname, 'packages/sdk/src/index.ts'),
+      '@analytics/analytics-engine': resolve(__dirname, 'packages/analytics-engine/src/index.ts'),
     },
   },
   test: {
