@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 
 interface SettingsTab {
   name: string;
@@ -24,6 +25,12 @@ export function SettingsLayout({ children }: SettingsLayoutProps) {
 
   return (
     <div className="space-y-6">
+      <Breadcrumbs
+        items={[
+          { label: 'Dashboard', href: '/dashboard' },
+          { label: 'Settings' },
+        ]}
+      />
       <div>
         <h2 className="text-3xl font-bold">Settings</h2>
         <p className="mt-2 text-muted-foreground">

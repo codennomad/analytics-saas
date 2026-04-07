@@ -8,6 +8,7 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { subDays, format } from 'date-fns';
 
@@ -69,6 +70,7 @@ export default function Dashboard() {
   return (
     <AppLayout>
       <div className="container mx-auto px-4 py-8">
+        <Breadcrumbs items={[{ label: 'Dashboard' }]} className="mb-4" />
         <div className="mb-8">
           <h2 className="text-3xl font-bold">Analytics Dashboard</h2>
           <p className="mt-2 text-muted-foreground">

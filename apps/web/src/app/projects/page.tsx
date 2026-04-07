@@ -6,6 +6,7 @@ import { trpc } from '@/lib/trpc/client';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Breadcrumbs } from '@/components/ui/breadcrumbs';
 
 export default function ProjectsPage() {
   const { user } = useAuth();
@@ -16,6 +17,13 @@ export default function ProjectsPage() {
   return (
     <AppLayout>
       <div className="container mx-auto px-4 py-8">
+        <Breadcrumbs
+          items={[
+            { label: 'Dashboard', href: '/dashboard' },
+            { label: 'Projects' },
+          ]}
+          className="mb-4"
+        />
         <div className="mb-8 flex items-center justify-between">
           <div>
             <h2 className="text-3xl font-bold">Projects</h2>
