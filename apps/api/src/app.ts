@@ -3,11 +3,14 @@ import helmet from '@fastify/helmet';
 import cors from '@fastify/cors';
 import rateLimit from '@fastify/rate-limit';
 import cookie from '@fastify/cookie';
+import { fastifyTRPCPlugin } from '@trpc/server/adapters/fastify';
 import { authRoutes } from './routes/auth';
 import { webhookRoutes } from './routes/webhooks';
 import { healthRoutes } from './routes/health';
 import { organizationRoutes } from './routes/organizations';
 import { errorHandler } from './middleware/error-handler';
+import { appRouter } from './trpc/router';
+import { createContext } from './trpc/context';
 import type { FastifyInstance } from 'fastify';
 import type { DbClient } from '@analytics/db';
 
@@ -57,6 +60,17 @@ export async function buildApp(opts: { testing?: boolean; db?: DbClient } = {}):
   await app.register(cookie, {
     secret: process.env['COOKIE_SECRET'] ?? 'fallback-secret-change-in-production',
   });
+
+  // tRPC router
+  if (opts.db) {
+    await app.register(fastifyTRPCPlugin, {
+      prefix: '/api/trpc',
+      trpcOptions: {
+        router: appRouter,
+        createContext: createContext({ db: opts.db }),
+      },
+    });
+  }
 
   // Routes
   await app.register(healthRoutes, { prefix: '/' });

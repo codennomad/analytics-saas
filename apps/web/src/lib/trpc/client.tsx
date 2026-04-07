@@ -4,15 +4,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { httpBatchLink } from '@trpc/client';
 import { type CreateTRPCReact, createTRPCReact } from '@trpc/react-query';
 import { useState } from 'react';
-// TODO: import type { AppRouter } from '@analytics/api'; após criar tRPC router no backend
+import type { AppRouter } from '@analytics/api';
 
-// Temporário: stub router vazio
-import { initTRPC } from '@trpc/server';
-const t = initTRPC.create();
-const tempRouter = t.router({});
-type TempAppRouter = typeof tempRouter;
-
-export const trpc: CreateTRPCReact<TempAppRouter, unknown> = createTRPCReact<TempAppRouter>();
+export const trpc: CreateTRPCReact<AppRouter, unknown> = createTRPCReact<AppRouter>();
 
 function getBaseUrl() {
   if (typeof window !== 'undefined') return '';

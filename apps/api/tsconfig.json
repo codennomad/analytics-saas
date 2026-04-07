@@ -10,9 +10,10 @@
       "@analytics/billing": ["../../packages/billing/src/index.ts"],
       "@analytics/rbac": ["../../packages/rbac/src/index.ts"],
       "@analytics/alerts": ["../../packages/alerts/src/index.ts"],
-      "@analytics/sdk": ["../../packages/sdk/src/index.ts"]
+      "@analytics/sdk": ["../../packages/sdk/src/index.ts"],
+      "@analytics/analytics-engine": ["../../packages/analytics-engine/src/index.ts"]
     }
   },
-  "include": ["src/**/*", "../../packages/db/src/**/*", "../../packages/rbac/src/**/*", "../../packages/billing/src/**/*"],
+  "include": ["src/**/*", "../../packages/db/src/**/*", "../../packages/rbac/src/**/*", "../../packages/billing/src/**/*", "../../packages/analytics-engine/src/**/*"],
   "exclude": ["node_modules", "dist"]
 }
