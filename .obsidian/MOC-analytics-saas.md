@@ -1,6 +1,6 @@
 # analytics-saas — Map of Content (MOC)
 
-**Status**: Em construção ativa | **Último commit**: `bbabd5a` | **Data**: 2026-04-07
+**Status**: Em construção ativa | **Último commit**: `bd4d555` | **Data**: 2026-04-07
 
 ---
 
@@ -15,6 +15,7 @@
 - [[commit-6cf1e08-agent-obsidian-protocol|6cf1e08]] — Agent completo com Obsidian protocol
 - [[commit-a882a84-typescript-fixes|a882a84]] — TypeScript config fixes
 - [[commit-bbabd5a-web-scaffold|bbabd5a]] — apps/web scaffold Next.js 15
+- [[commit-bd4d555-custom-mcp-server|bd4d555]] — MCP server customizado para Obsidian
 
 ### Testes
 - **Unit**: 25/25 ✅
@@ -36,6 +37,7 @@
 - [[arch-packages-rbac|packages/rbac]]: Permissões granulares
 - [[arch-packages-alerts|packages/alerts]]: Avaliação de condições
 - [[arch-packages-sdk|packages/sdk]]: SDK TypeScript embeddable
+- [[arch-packages-mcp-obsidian|packages/mcp-obsidian]]: MCP server customizado — vault local integration
 
 ---
 
@@ -61,6 +63,9 @@
 - [[decision-vitest-single-fork|pool: forks, singleFork: true]] — Evita conflito de containers simultâneos
 - [[decision-test-deps-root|Deps de teste em root devDependencies]] — Vitest, fastify, testcontainers
 - [[decision-setup-containers-import-vitest|beforeAll/afterAll importados de vitest]] — Resolver erro de runtime
+
+### Infraestrutura
+- [[decision-custom-mcp-server|MCP server customizado em vez de Docker MCP]] — Integração direta stdio com VS Code
 
 ---
 
