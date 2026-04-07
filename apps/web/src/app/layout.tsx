@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { TrpcProvider } from '@/lib/trpc/client';
+import { AuthProvider } from '@/lib/auth/AuthProvider';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -18,7 +19,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
-        <TrpcProvider>{children}</TrpcProvider>
+        <TrpcProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </TrpcProvider>
       </body>
     </html>
   );

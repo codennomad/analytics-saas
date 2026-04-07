@@ -27,6 +27,18 @@ export function TrpcProvider({ children }: { children: React.ReactNode }) {
       links: [
         httpBatchLink({
           url: `${getBaseUrl()}/api/trpc`,
+          headers() {
+            // Get access token from localStorage (client-side only)
+            if (typeof window !== 'undefined') {
+              const token = localStorage.getItem('accessToken');
+              if (token) {
+                return {
+                  authorization: `Bearer ${token}`,
+                };
+              }
+            }
+            return {};
+          },
         }),
       ],
     })
