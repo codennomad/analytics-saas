@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { protectedProcedure, router } from '../trpc';
 import { organizations } from '@analytics/db';
 import { eq } from 'drizzle-orm';
+import { usageKey } from '@analytics/billing';
 
 export const organizationsRouter = router({
   /**
@@ -85,8 +86,6 @@ export const organizationsRouter = router({
    * Get organization usage stats
    */
   usage: protectedProcedure.query(async ({ ctx }) => {
-    // This would integrate with the billing package to get current usage
-    // For now, return mock data
     const org = await ctx.db.query.organizations.findFirst({
       where: eq(organizations.id, ctx.user.organizationId),
     });
@@ -98,11 +97,27 @@ export const organizationsRouter = router({
       });
     }
 
-    // TODO: Integrate with actual usage tracking from billing/redis
+    // Get current usage from Redis (if available)
+    let eventsUsed = 0;
+    if (ctx.redis) {
+      try {
+        const usage = await ctx.redis.get<number>(usageKey(org.id));
+        eventsUsed = usage ?? 0;
+      } catch {
+        // Fail-open: Redis unavailable doesn't block dashboard
+        eventsUsed = 0;
+      }
+    }
+
+    // Calculate current billing period (monthly)
+    const now = new Date();
+    const currentPeriodStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    const currentPeriodEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+
     return {
-      currentPeriodStart: new Date(new Date().setDate(1)), // First of month
-      currentPeriodEnd: new Date(new Date().setMonth(new Date().getMonth() + 1, 0)), // Last of month
-      eventsUsed: 0, // Placeholder
+      currentPeriodStart,
+      currentPeriodEnd,
+      eventsUsed,
       eventsLimit: org.monthlyEventQuota,
       plan: org.plan,
     };

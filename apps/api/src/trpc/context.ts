@@ -1,10 +1,12 @@
 import type { inferAsyncReturnType } from '@trpc/server';
 import type { CreateFastifyContextOptions } from '@trpc/server/adapters/fastify';
 import type { DbClient } from '@analytics/db';
+import type { RedisClient } from '@analytics/billing';
 import { verifyAccessToken, type JwtPayload } from '../services/auth';
 
 interface CreateContextOptions {
   db: DbClient;
+  redis?: RedisClient;
 }
 
 /**
@@ -29,6 +31,7 @@ export function createContext(opts: CreateContextOptions) {
 
     return {
       db: opts.db,
+      redis: opts.redis,
       user,
       req,
     };

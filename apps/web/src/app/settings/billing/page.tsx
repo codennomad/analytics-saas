@@ -9,6 +9,40 @@ import { trpc } from '@/lib/trpc/client';
 export default function BillingSettingsPage() {
   const { data: org } = trpc.organizations.get.useQuery();
   const { data: usage } = trpc.organizations.usage.useQuery();
+  const createCheckout = trpc.billing.createCheckoutSession.useMutation();
+  const createPortal = trpc.billing.createPortalSession.useMutation();
+
+  const handleUpgrade = async () => {
+    try {
+      const result = await createCheckout.mutateAsync({
+        priceId: process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID || 'price_pro',
+        successUrl: `${window.location.origin}/settings/billing?success=true`,
+        cancelUrl: `${window.location.origin}/settings/billing`,
+      });
+
+      // Redirect to Stripe Checkout
+      if (result.url) {
+        window.location.href = result.url;
+      }
+    } catch (error) {
+      console.error('Failed to create checkout session:', error);
+    }
+  };
+
+  const handleManageBilling = async () => {
+    try {
+      const result = await createPortal.mutateAsync({
+        returnUrl: `${window.location.origin}/settings/billing`,
+      });
+
+      // Redirect to Stripe Customer Portal
+      if (result.url) {
+        window.location.href = result.url;
+      }
+    } catch (error) {
+      console.error('Failed to create portal session:', error);
+    }
+  };
 
   return (
     <AppLayout>
@@ -45,7 +79,15 @@ export default function BillingSettingsPage() {
                 </div>
 
                 {org?.plan === 'free' && (
-                  <Button>Upgrade to Pro</Button>
+                  <Button onClick={handleUpgrade} disabled={createCheckout.isPending}>
+                    {createCheckout.isPending ? 'Loading...' : 'Upgrade to Pro'}
+                  </Button>
+                )}
+
+                {org?.plan === 'pro' && org.stripeCustomerId && (
+                  <Button variant="outline" onClick={handleManageBilling} disabled={createPortal.isPending}>
+                    {createPortal.isPending ? 'Loading...' : 'Manage Billing'}
+                  </Button>
                 )}
               </CardContent>
             </Card>
