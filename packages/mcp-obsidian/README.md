@@ -66,7 +66,33 @@ const results = await obsidian_search({
 
 ## Configuração
 
-O servidor é configurado automaticamente via `%APPDATA%\Code\User\mcp.json`:
+### Configuração Global (Recomendado)
+
+O servidor está configurado globalmente em:
+```
+C:\Users\gabriel.henrique.GIGANTAO\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\mcp.json
+```
+
+Conteúdo:
+```json
+{
+  "mcpServers": {
+    "analytics-saas-obsidian": {
+      "command": "node",
+      "args": ["C:\\TI\\analytics-saas\\packages\\mcp-obsidian\\dist\\index.js"],
+      "env": {
+        "OBSIDIAN_VAULT_PATH": "C:\\TI\\analytics-saas\\.obsidian"
+      }
+    }
+  }
+}
+```
+
+**Para ativar**: Recarregar o VS Code (`Ctrl+Shift+P` → "Developer: Reload Window")
+
+### Configuração por Workspace (Alternativa)
+
+Criar `.vscode/mcp.json` no workspace:
 
 ```json
 {
