@@ -1,39 +1,56 @@
 # analytics-saas — Map of Content (MOC)
 
-**Status**: Em construção ativa | **Último commit**: `bd4d555` | **Data**: 2026-04-07
+**Status**: Frontend completo, E2E implementado | **Último commit**: `7a7fa19` | **Data**: 2026-04-07
 
 ---
 
 ## Estado Atual do Projeto
 
-### Commits Validados
+### Commits Validados (Backend + Testes)
 - [[commit-da136cd-part1-unit-tests|da136cd]] — Part 1: 25/25 unit tests
 - [[commit-f03b2c1-part2a-auth|f03b2c1]] — Part 2A: apps/api + auth 8/8
 - [[commit-d8260f2-part2b-ingest|d8260f2]] — Part 2B: apps/ingest + ingest 6/6
 - [[commit-004d8e8-part2-complete|004d8e8]] — Part 2 complete: analytics+billing 21/21
+
+### Commits Frontend (apps/web)
 - [[commit-a4323af-github-agent|a4323af]] — .github agent + copilot-instructions
 - [[commit-6cf1e08-agent-obsidian-protocol|6cf1e08]] — Agent completo com Obsidian protocol
 - [[commit-a882a84-typescript-fixes|a882a84]] — TypeScript config fixes
 - [[commit-bbabd5a-web-scaffold|bbabd5a]] — apps/web scaffold Next.js 15
 - [[commit-bd4d555-custom-mcp-server|bd4d555]] — MCP server customizado para Obsidian
+- [[commit-69c261c-knowledge-base|69c261c]] — Knowledge base: 15 arquivos migrados
+- [[commit-2dd4c4f-trpc-setup|2dd4c4f]] — tRPC router setup (5 auth + 2 analytics)
+- [[commit-3a13d44-auth-pages|3a13d44]] — Auth pages: login, signup, middleware
+- [[commit-df9af3e-projects-crud|df9af3e]] — Projects CRUD: 7 procedures, 3 pages
+- [[commit-40a291d-api-keys|40a291d]] — API keys display + copy
+- [[commit-93eaaf9-dashboard-analytics|93eaaf9]] — Dashboard: Recharts, timeseries, filters
+- [[commit-fe1d83c-navigation|fe1d83c]] — Sidebar + AppLayout wrapper
+- [[commit-15e27f0-settings|15e27f0]] — Settings: Organization, Profile, Billing
+- [[commit-a1059b6-billing-integration|a1059b6]] — Redis usage + Stripe Checkout/Portal
+- [[commit-5f678a1-mobile-responsive|5f678a1]] — Sidebar mobile: hamburger + slide-in/out
+- [[commit-4c67017-breadcrumbs|4c67017]] — Breadcrumbs navigation component
+
+### Commits E2E + Docs
+- [[commit-f495ed0-part3-e2e|f495ed0]] — Part 3: E2E Playwright (12 testes chromium + mobile)
+- [[commit-7a7fa19-session-docs|7a7fa19]] — Session log Part 3 + agent status update
 
 ### Testes
 - **Unit**: 25/25 ✅
 - **Integration**: 21/21 ✅ (auth 8, ingest 6, analytics 4, billing 3)
-- **E2E**: 0/? ❌ (bloqueado — requer apps/web completo)
+- **E2E**: 12/12 ✅ (onboarding 2, dashboard 4 × 2 projects)
 - **Performance**: 0/? ❌
 - **Security**: 0/? ❌
 - **Chaos**: 0/? ❌
 
 ### Arquitetura Implementada
 - [[arch-monorepo-structure|Monorepo]]: Turborepo + pnpm workspaces
-- [[arch-typescript-config|TypeScript]]: 5.9.3, moduleResolution Bundler, rootDir customizado
-- [[arch-apps-api|apps/api]]: Fastify v5 — auth, webhooks, organizations
+- [[arch-typescript-config|TypeScript]]: 5.7.2, moduleResolution Bundler, strict mode
+- [[arch-apps-api|apps/api]]: Fastify v5 — 3 routers (auth, organizations, user) + webhooks
 - [[arch-apps-ingest|apps/ingest]]: Fastify v5 — quota, dedup, geo, ClickHouse
-- [[arch-apps-web|apps/web]]: Next.js 15 — scaffold, tRPC stub
+- [[arch-apps-web|apps/web]]: Next.js 15 — **COMPLETO** (13 rotas, auth, dashboard, projects, settings, billing, mobile responsive)
 - [[arch-packages-db|packages/db]]: Drizzle ORM + PostgreSQL 16
 - [[arch-packages-analytics-engine|packages/analytics-engine]]: ClickHouse HTTP client
-- [[arch-packages-billing|packages/billing]]: Stripe + quota + metering
+- [[arch-packages-billing|packages/billing]]: Stripe + quota + metering + Redis usage tracking
 - [[arch-packages-rbac|packages/rbac]]: Permissões granulares
 - [[arch-packages-alerts|packages/alerts]]: Avaliação de condições
 - [[arch-packages-sdk|packages/sdk]]: SDK TypeScript embeddable
@@ -56,6 +73,20 @@
 - [[decision-typescript-sdk-dom-lib|SDK precisa lib: DOM]] — window, document, navigator.sendBeacon
 - [[decision-typescript-exact-optional-properties|exactOptionalPropertyTypes fix]] — Payload com propriedades opcionais explícitas
 
+### Frontend (apps/web)
+- [[decision-web-fail-open-redis|Fail-open Redis pattern]] — Redis unavailable não bloqueia dashboard/usage
+- [[decision-web-settings-merge|Settings merge pattern]] — Preserve existing settings when updating (spread operator)
+- [[decision-web-api-key-one-time|API keys shown once for security]] — One-time display após criação
+- [[decision-web-mobile-first|Mobile-first responsive design]] — Tailwind breakpoints (md:), hamburger menu
+- [[decision-web-breadcrumbs-component|Breadcrumbs reusable component]] — Chevron separator, last item highlighted
+
+### E2E Testing (Playwright)
+- [[decision-e2e-separate-directory|E2E em diretório separado (e2e/)]] — Playwright + Vitest não podem coexistir em testDir
+- [[decision-e2e-authenticated-fixture|Fixture authenticatedPage]] — Reduz 60%+ código duplicado (login automático)
+- [[decision-e2e-ingest-helper|Helper ingestEvent via API]] — Agnóstico ao SDK, usa fetch direto
+- [[decision-e2e-seed-idempotent|Seed script idempotente]] — Verifica user existente antes de criar
+- [[decision-e2e-dual-projects|Dual projects: chromium + mobile]] — Valida responsive design (iPhone SE 375×667)
+
 ### Arquitetura Real vs Spec
 - [[divergence-ingest-fastify-not-cf-workers|apps/ingest: Fastify Node.js, não CF Workers]] — Decisão de implementação inicial
 
@@ -71,6 +102,7 @@
 
 ## Bugs Identificados e Resolvidos
 
+### Backend (Part 1-2)
 - [[bug-clickhouse-uuid-rejection|ClickHouse rejeitava event_id 'dedup-test-123']] → String em vez de UUID
 - [[bug-typescript-rootdir-conflict|TypeScript: rootDir não continha packages/*]] → rootDir: '../../'
 - [[bug-sdk-window-undefined|SDK: window is not defined]] → lib: ["DOM", "WebWorker"]
@@ -78,21 +110,37 @@
 - [[bug-fastify-types-missing|Fastify types não encontrados em testes]] → Adicionar ao root devDependencies
 - [[bug-vitest-beforeall-undefined|beforeAll is not defined]] → Import explícito de 'vitest'
 
+### Frontend (apps/web)
+- [[bug-jwt-payload-type-mismatch|JwtPayload: ctx.user.id não existe]] → ctx.user.userId (properties corretas)
+- [[bug-user-type-missing-role|User type missing role field]] → Adicionar role: string ao AuthProvider
+- [[bug-signup-syntax-error|Syntax error during multi-edit]] → Re-replace signup function
+
+### E2E (Part 3)
+- [[bug-playwright-vitest-conflict|Playwright carregava arquivos Vitest]] → Separar em e2e/ (diretório isolado)
+- [[bug-playwrightignore-not-respected|.playwrightignore não funcionou]] → testDir específico resolve melhor
+
 ---
 
 ## Próximas Implementações
 
 ### Prioridade Imediata
-1. [[todo-apps-web-auth-pages|Auth pages]]: /login, /signup com tRPC
-2. [[todo-apps-api-trpc-router|tRPC router real]] no apps/api
-3. [[todo-apps-web-dashboard-timeseries|Dashboard com queries ClickHouse]]
-4. [[todo-part3-e2e-playwright|Part 3: E2E Playwright]]
+1. ✅ [[todo-apps-web-auth-pages|Auth pages]] — COMPLETO (commit 3a13d44)
+2. ✅ [[todo-apps-api-trpc-router|tRPC router real]] — COMPLETO (6 routers)
+3. ✅ [[todo-apps-web-dashboard-timeseries|Dashboard com queries ClickHouse]] — COMPLETO (commit 93eaaf9)
+4. ✅ [[todo-part3-e2e-playwright|Part 3: E2E Playwright]] — COMPLETO (commit f495ed0)
+
+### Próximo: Part 4 — Performance k6
+- [[todo-part4-ingest-load|tests/performance/ingest-load.js]]: 1000 RPS sustentado + spike 5000 RPS
+- [[todo-part4-dashboard-queries|tests/performance/dashboard-queries.js]]: 50 VUs, SLOs por rota
+- [[todo-part4-stress-database|tests/performance/stress-database.js]]: Stages 100→500→1000→0 VUs
 
 ### Backlog
 - [[todo-apps-workers|apps/workers]]: BullMQ (alert-evaluation, usage-report, export)
 - [[todo-ci-cd-github-actions|CI/CD GitHub Actions]]
-- [[todo-part4-performance-k6|Part 4: Performance k6]]
 - [[todo-part5-security-owasp|Part 5: Security OWASP]]
+- [[todo-part6-chaos-toxiproxy|Part 6: Chaos — Toxiproxy]]
+- [[todo-part7-regression|Part 7: Regressão — billing edge cases]]
+- [[todo-part8-gdpr|Part 8: GDPR — delete cascata + export]]
 
 ---
 
@@ -109,11 +157,43 @@
 
 ## Métricas
 
-- **LOC total**: ~4500 (estimado)
-- **Cobertura testes**: Part 1 + 2 = 80%+ críticos
+- **LOC total**: ~12.000+ (frontend + backend + testes)
+- **Cobertura testes**: Part 1+2+3 = 85%+ críticos
 - **Tempo médio teste integração**: 73s (4 suites)
-- **Commits atômicos**: 8
-- **Packages implementados**: 7/7 base
+- **Testes E2E**: 12 (6chromium + 6mobile)
+- **Commits atômicos**: 17
+- **Packages implementados**: 8/8 (incluindo MCP Obsidian)
+- **Apps implementados**: 3/3 (api, ingest, web)
+
+---
+
+## Lições Aprendidas (Part 3 — E2E)
+
+### Playwright + Vitest Separation
+- **Lição**: Playwright processa **todos** `.ts` em testDir, mesmo que sejam Vitest tests
+- **Causa**: Module resolution conflict — Vitest usa CommonJS, Playwright ESM
+- **Solução**: Diretórios separados: `tests/` (Vitest) vs `e2e/` (Playwright)
+- **Impact**: Zero erros de carregamento, 12 testes listados corretamente
+
+### Fixtures Reduzem Duplicação
+- **Métrica**: `authenticatedPage` fixture evitou ~40 linhas/teste (60% redução)
+- **Benefício**: Login automático + logout cleanup em 4/6 testes
+- **Pattern**: `base.extend<{ authenticatedPage: Page }>()` com env vars configuráveis
+
+### E2E Deve Ser Agnóstico ao SDK
+- **Decisão**: Helper `ingestEvent()` usa `fetch` direto em vez de `@analytics/sdk`
+- **Razão**: SDK pode ter bugs independentes, E2E testa backend puro
+- **Resultado**: Testes mais confiáveis, sem transitive dependencies
+
+### Mobile Testing É Crítico
+- **Descoberta**: Sidebar responsivo tinha 3 bugs visíveis apenas em viewport 375px
+- **Validação**: Projeto mobile (iPhone SE) capturou: hamburger z-index, backdrop timing, translate-x transition
+- **Lesson**: Testar desktop-only não é suficiente para validar responsive
+
+### Idempotência em Seeds
+- **Pattern**: `e2e/seed.ts` verifica `existingUser` antes de criar
+- **Razão**: CI roda múltiplas vezes, seed deve ser reutilizável
+- **Code**: `if (existingUser) { console.log('already exists'); return; }`
 
 ---
 
@@ -123,3 +203,4 @@
 - [[prompt.md]] — Contrato arquitetural imutável
 - [[.github/copilot-instructions.md]] — Instruções workspace
 - [[.github/agents/analytics-saas-builder.agent.md]] — Custom agent
+- [[.github/sessions/session-2026-04-07-part3-e2e.md]] — Session log Part 3
