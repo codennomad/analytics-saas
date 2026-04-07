@@ -2,6 +2,7 @@
   "extends": "./packages/config/tsconfig/base.json",
   "compilerOptions": {
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@analytics/db": ["./packages/db/src/index.ts"],
       "@analytics/db/*": ["./packages/db/src/*"],

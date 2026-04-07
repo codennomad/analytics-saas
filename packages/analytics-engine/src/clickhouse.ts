@@ -47,5 +47,5 @@ export async function chQuery<T = Record<string, unknown>>(
     .trim()
     .split('\n')
     .filter(Boolean)
-    .map(line => JSON.parse(line) as T);
+    .map((line: string) => JSON.parse(line) as T);
 }

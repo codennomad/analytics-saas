@@ -6,6 +6,7 @@ import { Pool } from 'pg';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import * as schema from '@analytics/db';
+import { beforeAll, afterAll } from 'vitest';
 
 // Global state for containers
 let pgContainer: StartedPostgreSqlContainer;

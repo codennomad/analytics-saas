@@ -2,6 +2,7 @@
   "extends": "../../packages/config/tsconfig/base.json",
   "compilerOptions": {
     "outDir": "dist",
+    "rootDir": "../../",
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "paths": {

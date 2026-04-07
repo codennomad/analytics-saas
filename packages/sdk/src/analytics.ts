@@ -62,12 +62,15 @@ export class Analytics {
       typeof window !== 'undefined'
         ? { url: window.location.href, referrer: document.referrer }
         : {};
-    this.enqueue({
+    
+    const payload: EventPayload = {
       type: 'page',
-      name,
       properties: { ...browserProps, ...properties },
       timestamp: new Date().toISOString(),
-    });
+    };
+    if (name !== undefined) payload.name = name;
+    
+    this.enqueue(payload);
   }
 
   /**
