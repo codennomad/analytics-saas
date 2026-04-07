@@ -1,6 +1,6 @@
 # analytics-saas — Map of Content (MOC)
 
-**Status**: Frontend completo, E2E implementado | **Último commit**: `7a7fa19` | **Data**: 2026-04-07
+**Status**: Frontend completo, E2E implementado, MCP configurado | **Último commit**: `17713d7` | **Data**: 2026-04-07
 
 ---
 
@@ -30,9 +30,12 @@
 - [[commit-5f678a1-mobile-responsive|5f678a1]] — Sidebar mobile: hamburger + slide-in/out
 - [[commit-4c67017-breadcrumbs|4c67017]] — Breadcrumbs navigation component
 
-### Commits E2E + Docs
+### Commits E2E + Docs + MCP
 - [[commit-f495ed0-part3-e2e|f495ed0]] — Part 3: E2E Playwright (12 testes chromium + mobile)
 - [[commit-7a7fa19-session-docs|7a7fa19]] — Session log Part 3 + agent status update
+- [[commit-f857442-moc-update|f857442]] — MOC update: sincronizar 11 commits frontend + E2E status
+- [[commit-479a31c-mcp-docs|479a31c]] — MCP README: documentar configuração global
+- [[commit-17713d7-mcp-vault-fix|17713d7]] — MCP vault path correto (\\192.168.1.1\...\Obsidian Vault)
 
 ### Testes
 - **Unit**: 25/25 ✅
@@ -94,6 +97,8 @@
 - [[decision-vitest-single-fork|pool: forks, singleFork: true]] — Evita conflito de containers simultâneos
 - [[decision-test-deps-root|Deps de teste em root devDependencies]] — Vitest, fastify, testcontainers
 - [[decision-setup-containers-import-vitest|beforeAll/afterAll importados de vitest]] — Resolver erro de runtime
+- [[decision-mcp-global-config|MCP global config em %APPDATA%]] — Disponível em todos os workspaces
+- [[decision-mcp-vault-network-path|Vault em caminho UNC de rede]] — \\192.168.1.1\Arquivos\...\Obsidian Vault
 
 ### Infraestrutura
 - [[decision-custom-mcp-server|MCP server customizado em vez de Docker MCP]] — Integração direta stdio com VS Code
@@ -159,7 +164,7 @@
 
 - **LOC total**: ~12.000+ (frontend + backend + testes)
 - **Cobertura testes**: Part 1+2+3 = 85%+ críticos
-- **Tempo médio teste integração**: 73s (4 suites)
+- **Tempo médio teste in20gração**: 73s (4 suites)
 - **Testes E2E**: 12 (6chromium + 6mobile)
 - **Commits atômicos**: 17
 - **Packages implementados**: 8/8 (incluindo MCP Obsidian)
