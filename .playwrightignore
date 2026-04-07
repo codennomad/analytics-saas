@@ -1,0 +1,17 @@
+# Ignore Vitest test files
+tests/integration/
+tests/unit/
+tests/setup/
+tests/helpers/
+
+# Ignore node_modules
+node_modules/
+
+# Ignore build outputs
+dist/
+build/
+.next/
+
+# Ignore config files
+*.config.ts
+!playwright.config.ts
