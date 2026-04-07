@@ -1,20 +1,20 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import { useState } from 'react';
+import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { trpc } from '@/lib/trpc/client';
+import { AppLayout } from '@/components/layout/AppLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 export default function ProjectDetailPage() {
-  const router = useRouter();
   const params = useParams();
   const projectId = params.id as string;
-  const { user, isLoading: authLoading } = useAuth();
+  const { user } = useAuth();
   const [newApiKey, setNewApiKey] = useState<string | null>(null);
   const [keyName, setKeyName] = useState('');
 
@@ -37,27 +37,6 @@ export default function ProjectDetailPage() {
     },
   });
 
-  useEffect(() => {
-    if (!authLoading && !user) {
-      router.push('/login');
-    }
-  }, [user, authLoading, router]);
-
-  if (authLoading || projectLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-          <p className="mt-4 text-muted-foreground">Loading...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!user || !project) {
-    return null;
-  }
-
   const handleCreateApiKey = async (e: React.FormEvent) => {
     e.preventDefault();
     await createApiKey.mutateAsync({
@@ -76,24 +55,40 @@ export default function ProjectDetailPage() {
     navigator.clipboard.writeText(key);
   };
 
-  return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="border-b bg-white">
-        <div className="container mx-auto flex items-center justify-between px-4 py-4">
-          <Link href="/dashboard">
-            <h1 className="text-2xl font-bold cursor-pointer hover:text-primary">Analytics Platform</h1>
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/projects">
-              <Button variant="ghost">← Back to Projects</Button>
-            </Link>
-            <span className="text-sm text-muted-foreground">{user.email}</span>
+  if (projectLoading) {
+    return (
+      <AppLayout>
+        <div className="flex min-h-[400px] items-center justify-center">
+          <div className="text-center">
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+            <p className="mt-4 text-muted-foreground">Loading...</p>
           </div>
         </div>
-      </header>
+      </AppLayout>
+    );
+  }
 
-      <main className="container mx-auto px-4 py-8">
+  if (!project) {
+    return (
+      <AppLayout>
+        <div className="container mx-auto px-4 py-8">
+          <p>Project not found</p>
+        </div>
+      </AppLayout>
+    );
+  }
+
+  return (
+    <AppLayout>
+      <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
+          <div className="flex items-center gap-2 mb-4">
+            <Link href="/projects">
+              <Button variant="ghost" size="sm">
+                ← Back to Projects
+              </Button>
+            </Link>
+          </div>
           <h2 className="text-3xl font-bold">{project.name}</h2>
           <p className="mt-2 text-muted-foreground">{project.description || 'No description'}</p>
           <div className="mt-4 flex items-center gap-4 text-sm">
@@ -213,7 +208,7 @@ export default function ProjectDetailPage() {
             )}
           </CardContent>
         </Card>
-      </main>
-    </div>
+      </div>
+    </AppLayout>
   );
 }

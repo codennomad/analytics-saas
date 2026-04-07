@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { useAuth } from '@/lib/auth/AuthProvider';
 import { trpc } from '@/lib/trpc/client';
+import { AppLayout } from '@/components/layout/AppLayout';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,7 +12,6 @@ import { Label } from '@/components/ui/label';
 
 export default function NewProjectPage() {
   const router = useRouter();
-  const { user, isLoading: authLoading } = useAuth();
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -27,38 +26,18 @@ export default function NewProjectPage() {
     },
   });
 
-  useEffect(() => {
-    if (!authLoading && !user) {
-      router.push('/login');
-    }
-  }, [user, authLoading, router]);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     await createProject.mutateAsync({ name, description: description || undefined });
   };
 
-  if (authLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-          <p className="mt-4 text-muted-foreground">Loading...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return null;
-  }
-
   // Show API key after creation
   if (apiKey) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12">
-        <Card className="w-full max-w-2xl">
+      <AppLayout>
+        <div className="flex min-h-full items-center justify-center px-4 py-12">
+          <Card className="w-full max-w-2xl">
           <CardHeader>
             <CardTitle className="text-2xl">Project Created Successfully!</CardTitle>
             <CardDescription>Save your API key now - you won&apos;t be able to see it again</CardDescription>
@@ -104,12 +83,14 @@ export default function NewProjectPage() {
           </CardFooter>
         </Card>
       </div>
-    );
+    </AppLayout>
+  );
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12">
-      <Card className="w-full max-w-md">
+    <AppLayout>
+      <div className="flex min-h-full items-center justify-center px-4 py-12">
+        <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle className="text-2xl">Create New Project</CardTitle>
           <CardDescription>Start tracking analytics for your application</CardDescription>
@@ -158,5 +139,6 @@ export default function NewProjectPage() {
         </form>
       </Card>
     </div>
+  </AppLayout>
   );
 }

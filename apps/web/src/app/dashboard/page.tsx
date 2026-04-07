@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { trpc } from '@/lib/trpc/client';
+import { AppLayout } from '@/components/layout/AppLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -14,8 +14,7 @@ import { subDays, format } from 'date-fns';
 type DateRange = '7d' | '30d' | '90d';
 
 export default function Dashboard() {
-  const router = useRouter();
-  const { user, isLoading, logout } = useAuth();
+  const { user } = useAuth();
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [dateRange, setDateRange] = useState<DateRange>('7d');
 
@@ -53,36 +52,10 @@ export default function Dashboard() {
   );
 
   useEffect(() => {
-    if (!isLoading && !user) {
-      router.push('/login');
-    }
-  }, [user, isLoading, router]);
-
-  useEffect(() => {
     if (projects && projects.length > 0 && !selectedProjectId) {
       setSelectedProjectId(projects[0]!.id);
     }
   }, [projects, selectedProjectId]);
-
-  const handleLogout = async () => {
-    await logout();
-    router.push('/login');
-  };
-
-  if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
-          <p className="mt-4 text-muted-foreground">Loading...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return null;
-  }
 
   const totalPageviews = metrics?.reduce((acc, point) => acc + point.value, 0) || 0;
   const totalVisitors = visitorsMetrics?.reduce((acc, point) => acc + point.value, 0) || 0;
@@ -94,25 +67,8 @@ export default function Dashboard() {
   })) || [];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="border-b bg-white">
-        <div className="container mx-auto flex items-center justify-between px-4 py-4">
-          <Link href="/dashboard">
-            <h1 className="text-2xl font-bold cursor-pointer hover:text-primary">Analytics Platform</h1>
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/projects">
-              <Button variant="ghost">Projects</Button>
-            </Link>
-            <span className="text-sm text-muted-foreground">{user.email}</span>
-            <Button variant="outline" onClick={handleLogout}>
-              Sign out
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <main className="container mx-auto px-4 py-8">
+    <AppLayout>
+      <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <h2 className="text-3xl font-bold">Analytics Dashboard</h2>
           <p className="mt-2 text-muted-foreground">
@@ -300,7 +256,7 @@ export default function Dashboard() {
             </Card>
           </>
         )}
-      </main>
-    </div>
+      </div>
+    </AppLayout>
   );
 }
