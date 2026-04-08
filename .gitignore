@@ -52,3 +52,24 @@ pnpm-debug.log*
 
 # k6 output
 k6-results.json
+
+# Documentation (internal specs - not for public repo)
+prompt.md
+suite_cases_test.md
+DEPLOYMENT.md
+
+# Test artifacts
+test-nav.txt
+test-output.txt
+test-result.json
+test-results.txt
+
+# Compiled TypeScript (build artifacts)
+packages/**/*.js
+packages/**/*.d.ts
+packages/**/*.js.map
+packages/**/*.d.ts.map
+!packages/**/dist/
+
+# Obsidian (internal knowledge base)
+.obsidian/
