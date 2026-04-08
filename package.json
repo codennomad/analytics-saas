@@ -11,8 +11,13 @@
     "build": "turbo build",
     "dev": "turbo dev",
     "test": "turbo test",
-    "test:unit": "turbo test:unit",
-    "test:integration": "turbo test:integration",
+    "test:unit": "vitest run --config vitest.config.ts",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:regression": "vitest run --config vitest.regression.config.ts",
+    "test:compliance": "vitest run --config vitest.compliance.config.ts",
+    "test:security": "vitest run tests/security/**/*.test.ts",
+    "test:performance": "k6 run tests/performance/ingest-load.js && k6 run tests/performance/dashboard-queries.js && k6 run tests/performance/stress-database.js",
+    "test:chaos": "vitest run tests/chaos/**/*.test.ts",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
@@ -22,7 +27,10 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\" --ignore-path .gitignore",
     "clean": "turbo clean && rm -rf node_modules",
     "db:migrate": "turbo --filter=@analytics/db run migrate",
-    "db:seed": "turbo --filter=@analytics/db run seed"
+    "db:seed": "turbo --filter=@analytics/db run seed",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
   },
   "devDependencies": {
     "@analytics/config": "workspace:*",
