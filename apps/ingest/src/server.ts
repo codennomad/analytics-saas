@@ -1,3 +1,6 @@
+// --- OpenTelemetry Instrumentation (MUST be first import) ---
+import './telemetry';
+
 import { createDbClient } from '@analytics/db';
 import { Redis } from 'ioredis';
 import { buildIngestApp } from './app';

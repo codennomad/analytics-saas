@@ -1,3 +1,6 @@
+// --- OpenTelemetry Instrumentation (MUST be first import) ---
+import './telemetry';
+
 import closeWithGrace from 'close-with-grace';
 import { buildApp } from './app';
 import { createDbClient } from '@analytics/db';
