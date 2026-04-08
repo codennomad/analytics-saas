@@ -1,0 +1,30 @@
+{
+  "name": "@analytics/workers",
+  "version": "0.0.1",
+  "private": true,
+  "description": "BullMQ workers for async jobs (alerts, reports, exports)",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@analytics/db": "workspace:*",
+    "@analytics/billing": "workspace:*",
+    "@analytics/analytics-engine": "workspace:*",
+    "@analytics/alerts": "workspace:*",
+    "bullmq": "^5.28.3",
+    "drizzle-orm": "^0.38.3",
+    "ioredis": "^5.4.2",
+    "zod": "^3.24.1",
+    "stripe": "^17.6.0",
+    "resend": "^4.0.3"
+  },
+  "devDependencies": {
+    "@analytics/config": "workspace:*",
+    "@types/node": "^22.10.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
