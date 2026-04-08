@@ -9,6 +9,8 @@ import { webhookRoutes } from './routes/webhooks';
 import { healthRoutes } from './routes/health';
 import { organizationRoutes } from './routes/organizations';
 import { errorHandler } from './middleware/error-handler';
+import { registerSecurityHeaders } from './middleware/security-headers';
+import { registerCircuitBreaker } from './middleware/circuit-breaker';
 import { appRouter } from './trpc/router';
 import { createContext } from './trpc/context';
 import type { FastifyInstance } from 'fastify';
@@ -60,6 +62,16 @@ export async function buildApp(opts: { testing?: boolean; db?: DbClient } = {}):
   await app.register(cookie, {
     secret: process.env['COOKIE_SECRET'] ?? 'fallback-secret-change-in-production',
   });
+
+  // Security headers (additional to helmet)
+  if (!opts.testing) {
+    registerSecurityHeaders(app);
+    registerCircuitBreaker(app, {
+      failureThreshold: 5,
+      resetTimeout: 60000,
+      monitoredServices: ['stripe'],
+    });
+  }
 
   // tRPC router
   if (opts.db) {
