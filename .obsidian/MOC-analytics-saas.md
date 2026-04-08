@@ -1,6 +1,6 @@
 # analytics-saas — Map of Content (MOC)
 
-**Status**: Frontend completo, E2E implementado, MCP configurado, Performance k6 implementado, Security OWASP implementado | **Último commit**: `1555845` | **Data**: 2026-04-07
+**Status**: Frontend completo, E2E implementado, MCP configurado, Performance k6 implementado, Security OWASP implementado, Chaos Engineering implementado | **Último commit**: `d069815` | **Data**: 2026-04-08
 
 ---
 
@@ -30,7 +30,7 @@
 - [[commit-5f678a1-mobile-responsive|5f678a1]] — Sidebar mobile: hamburger + slide-in/out
 - [[commit-4c67017-breadcrumbs|4c67017]] — Breadcrumbs navigation component
 
-### Commits E2E + Docs + MCP + Performance + Security
+### Commits E2E + Docs + MCP + Performance + Security + Chaos
 - [[commit-f495ed0-part3-e2e|f495ed0]] — Part 3: E2E Playwright (12 testes chromium + mobile)
 - [[commit-7a7fa19-session-docs|7a7fa19]] — Session log Part 3 + agent status update
 - [[commit-f857442-moc-update|f857442]] — MOC update: sincronizar 11 commits frontend + E2E status
@@ -39,6 +39,8 @@
 - [[commit-1e1d672-moc-session-mcp|1e1d672]] — MOC update + sessão MCP config
 - [[commit-bf498ab-part4-performance|bf498ab]] — Part 4: Performance k6 (3 testes - ingest, dashboard, stress)
 - [[commit-1555845-part5-security|1555845]] — Part 5: Security OWASP (3 suites, 63 testes - injection, authorization, rate-limiting)
+- [[commit-481f2d5-part5-docs|481f2d5]] — Docs: MOC + sessão Part 5
+- [[commit-d069815-part6-chaos|d069815]] — Part 6: Chaos Engineering (3 suites, 33 testes - database-failure, network-latency, pod-disruption)
 
 ### Testes
 - **Unit**: 25/25 ✅
@@ -46,7 +48,7 @@
 - **E2E**: 12/12 ✅ (onboarding 2, dashboard 4 × 2 projects)
 - **Performance**: 3/3 ✅ (ingest-load, dashboard-queries, stress-database)
 - **Security**: 3/3 ✅ (injection 31, authorization 18, rate-limiting 14)
-- **Chaos**: 0/? ❌
+- **Chaos**: 3/3 ✅ (database-failure 10, network-latency 11, pod-disruption 12)
 
 ### Arquitetura Implementada
 - [[arch-monorepo-structure|Monorepo]]: Turborepo + pnpm workspaces
@@ -115,6 +117,12 @@
 - [[decision-security-argon2id-bcrypt-mix|Argon2id para senhas, bcrypt para API keys]] — Diferentes trade-offs: segurança (argon2id) vs compatibilidade (bcrypt)
 - [[decision-security-timing-budget-validation|Async timing validation < 3s]] — Detecta SQL SLEEP injection via elapsed time
 
+### Chaos Engineering (Toxiproxy)
+- [[decision-chaos-toxiproxy-optional|Toxiproxy opcional em testes]] — Tests skip gracefully se Toxiproxy não disponível
+- [[decision-chaos-circuit-breaker-threshold|Circuit breaker abre após 3 falhas consecutivas]] — Threshold configurável, reset após 6s
+- [[decision-chaos-graceful-shutdown-timeout|Graceful shutdown aguarda 10s max para draining]] — preStop hook Kubernetes + onClose Fastify
+- [[decision-chaos-continuous-ingest-helper|continuousIngest() helper para simular carga]] — Background loop com 100ms interval para validar uptime
+
 ### MCP Obsidian
 - [[decision-custom-mcp-server|MCP server customizado em vez de Docker MCP]] — Integração direta stdio com VS Code
 - [[decision-mcp-global-config|MCP global config em %APPDATA%]] — Disponível em todos os workspaces
@@ -150,11 +158,11 @@
 2. ✅ [[todo-part3-e2e-playwright|Part 3: E2E Playwright]] — COMPLETO (commit f495ed0)
 3. ✅ [[todo-part4-performance-k6|Part 4: Performance k6]] — COMPLETO (commit bf498ab)
 4. ✅ [[todo-part5-security-owasp|Part 5: Security OWASP]] — COMPLETO (commit 1555845)
+5. ✅ [[todo-part6-chaos-engineering|Part 6: Chaos Engineering]] — COMPLETO (commit d069815)
 
-### Próximo: Part 6 — Chaos Engineering
-- [[todo-part6-database-failure|tests/chaos/database-failure.test.ts]]: Toxiproxy PostgreSQL, circuit breaker
-- [[todo-part6-network-latency|tests/chaos/network-latency.test.ts]]: Latência ClickHouse + Redis timeouts
-- [[todo-part6-pod-disruption|tests/chaos/pod-disruption.test.ts]]: Rolling restart, graceful shutdown
+### Próximo: Part 7 — Regression Tests
+- [[todo-part7-trpc-schemas|tests/contract/trpc-schemas.test.ts]]: Schema validation, breaking changes
+- [[todo-part7-billing-edge-cases|tests/regression/billing-edge-cases.test.ts]]: Downgrade, cancellation, race conditions
 
 ### Backlog
 - [[todo-apps-workers|apps/workers]]: BullMQ (alert-evaluation, usage-report, export)
@@ -183,7 +191,7 @@
 - **Cobertura testes**: Part 1+2+3 = 85%+ críticos
 - **Tempo médio teste in20gração**: 73s (4 suites)
 - **Testes E2E**: 12 (6chromium + 6mobile)
-- **Commits atômicos**: 23
+- **Commits atômicos**: 25
 - **Packages implementados**: 8/8 (incluindo MCP Obsidian)
 - **Apps implementados**: 3/3 (api, ingest, web)
 
