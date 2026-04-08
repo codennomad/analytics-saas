@@ -1,6 +1,6 @@
 # analytics-saas — Map of Content (MOC)
 
-**Status**: Frontend completo, E2E implementado, MCP configurado, Performance k6 implementado, Security OWASP implementado, Chaos Engineering implementado | **Último commit**: `d069815` | **Data**: 2026-04-08
+**Status**: Frontend completo, E2E implementado, MCP configurado, Performance k6 implementado, Security OWASP implementado, Chaos Engineering implementado, Regression Tests implementado | **Último commit**: `6b23c4d` | **Data**: 2026-04-08
 
 ---
 
@@ -30,7 +30,7 @@
 - [[commit-5f678a1-mobile-responsive|5f678a1]] — Sidebar mobile: hamburger + slide-in/out
 - [[commit-4c67017-breadcrumbs|4c67017]] — Breadcrumbs navigation component
 
-### Commits E2E + Docs + MCP + Performance + Security + Chaos
+### Commits E2E + Docs + MCP + Performance + Security + Chaos + Regression
 - [[commit-f495ed0-part3-e2e|f495ed0]] — Part 3: E2E Playwright (12 testes chromium + mobile)
 - [[commit-7a7fa19-session-docs|7a7fa19]] — Session log Part 3 + agent status update
 - [[commit-f857442-moc-update|f857442]] — MOC update: sincronizar 11 commits frontend + E2E status
@@ -41,6 +41,8 @@
 - [[commit-1555845-part5-security|1555845]] — Part 5: Security OWASP (3 suites, 63 testes - injection, authorization, rate-limiting)
 - [[commit-481f2d5-part5-docs|481f2d5]] — Docs: MOC + sessão Part 5
 - [[commit-d069815-part6-chaos|d069815]] — Part 6: Chaos Engineering (3 suites, 33 testes - database-failure, network-latency, pod-disruption)
+- [[commit-4f9dab9-part6-docs|4f9dab9]] — Docs: MOC + sessão Part 6
+- [[commit-6b23c4d-part7-regression|6b23c4d]] — Part 7: Regression & Contract tests (2 suites, 31 testes - trpc-schemas, billing-edge-cases)
 
 ### Testes
 - **Unit**: 25/25 ✅
@@ -48,6 +50,9 @@
 - **E2E**: 12/12 ✅ (onboarding 2, dashboard 4 × 2 projects)
 - **Performance**: 3/3 ✅ (ingest-load, dashboard-queries, stress-database)
 - **Security**: 3/3 ✅ (injection 31, authorization 18, rate-limiting 14)
+- **Chaos**: 3/3 ✅ (database-failure 10, network-latency 11, pod-disruption 12)
+- **Contract**: 1/1 ✅ (trpc-schemas 16 testes)
+- **Regression**: 1/1 ✅ (billing-edge-cases 15 testes)
 - **Chaos**: 3/3 ✅ (database-failure 10, network-latency 11, pod-disruption 12)
 
 ### Arquitetura Implementada
@@ -158,6 +163,11 @@
 2. ✅ [[todo-part3-e2e-playwright|Part 3: E2E Playwright]] — COMPLETO (commit f495ed0)
 3. ✅ [[todo-part4-performance-k6|Part 4: Performance k6]] — COMPLETO (commit bf498ab)
 4. ✅ [[todo-part5-security-owasp|Part 5: Security OWASP]] — COMPLETO (commit 1555845)
+5. ✅ [[todo-part6-chaos-engineering|Part 6: Chaos Engineering]] — COMPLETO (commit d069815)
+6. ✅ [[todo-part7-regression-tests|Part 7: Regression Tests]] — COMPLETO (commit 6b23c4d)
+
+### Pendentes
+1. ⏳ [[todo-part8-gdpr-compliance|Part 8: GDPR Compliance]] — Delete cascata (PG + CH + Redis) + export data
 5. ✅ [[todo-part6-chaos-engineering|Part 6: Chaos Engineering]] — COMPLETO (commit d069815)
 
 ### Próximo: Part 7 — Regression Tests
