@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: analytics-saas
+  labels:
+    name: analytics-saas
+    environment: production
