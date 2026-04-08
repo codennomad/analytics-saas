@@ -1,6 +1,6 @@
 # analytics-saas — Map of Content (MOC)
 
-**Status**: Frontend completo, E2E implementado, MCP configurado, Performance k6 implementado, Security OWASP implementado, Chaos Engineering implementado, Regression Tests implementado | **Último commit**: `6b23c4d` | **Data**: 2026-04-08
+**Status**: Todos os testes completos (Unit, Integration, E2E, Performance, Security, Chaos, Regression, GDPR) | **Último commit**: `2fb7672` | **Data**: 2026-04-08
 
 ---
 
@@ -43,6 +43,8 @@
 - [[commit-d069815-part6-chaos|d069815]] — Part 6: Chaos Engineering (3 suites, 33 testes - database-failure, network-latency, pod-disruption)
 - [[commit-4f9dab9-part6-docs|4f9dab9]] — Docs: MOC + sessão Part 6
 - [[commit-6b23c4d-part7-regression|6b23c4d]] — Part 7: Regression & Contract tests (2 suites, 31 testes - trpc-schemas, billing-edge-cases)
+- [[commit-de1d2f9-part7-docs|de1d2f9]] — Docs: MOC + sessão Part 7
+- [[commit-2fb7672-part8-gdpr|2fb7672]] — Part 8: GDPR Compliance tests (1 suite, 7 testes - delete cascata, export data)
 
 ### Testes
 - **Unit**: 25/25 ✅
@@ -53,6 +55,8 @@
 - **Chaos**: 3/3 ✅ (database-failure 10, network-latency 11, pod-disruption 12)
 - **Contract**: 1/1 ✅ (trpc-schemas 16 testes)
 - **Regression**: 1/1 ✅ (billing-edge-cases 15 testes)
+- **GDPR**: 1/1 ✅ (gdpr 7 testes)
+- **GDPR**: 1/1 ✅ (gdpr 7 testes)
 - **Chaos**: 3/3 ✅ (database-failure 10, network-latency 11, pod-disruption 12)
 
 ### Arquitetura Implementada
@@ -133,6 +137,18 @@
 - [[decision-mcp-global-config|MCP global config em %APPDATA%]] — Disponível em todos os workspaces
 - [[decision-mcp-vault-network-path|Vault em caminho UNC de rede]] — \\192.168.1.1\Arquivos\...\Obsidian Vault
 
+### Regression Tests
+- [[decision-regression-type-level-tests|Contract tests são type-level]] — Validam breaking changes em compile-time
+- [[decision-regression-mock-billing-service|BillingService mockado]] — Sem chamadas reais a Stripe API em tests
+- [[decision-regression-redlock-race-condition|Redlock previne race em recordUsage]] — REGRESSION #231
+- [[decision-regression-downgrade-preserves-data|Downgrade não perde dados históricos]] — REGRESSION #142
+
+### GDPR Compliance
+- [[decision-gdpr-delete-cascata|Delete em cascata (PG + CH + Redis)]] — ALTER TABLE DELETE no ClickHouse (é assíncrono)
+- [[decision-gdpr-export-data-portability|Export data (GDPR Art. 20)]] — Profile + events + sessions em JSON
+- [[decision-gdpr-tokens-redacted|Tokens redacted no export]] — Formato ****xxxx para segurança
+- [[decision-gdpr-delete-idempotent|Delete idempotente]] — Chamar 2x não causa erro
+
 ---
 
 ## Bugs Identificados e Resolvidos
@@ -165,9 +181,10 @@
 4. ✅ [[todo-part5-security-owasp|Part 5: Security OWASP]] — COMPLETO (commit 1555845)
 5. ✅ [[todo-part6-chaos-engineering|Part 6: Chaos Engineering]] — COMPLETO (commit d069815)
 6. ✅ [[todo-part7-regression-tests|Part 7: Regression Tests]] — COMPLETO (commit 6b23c4d)
+7. ✅ [[todo-part8-gdpr-compliance|Part 8: GDPR Compliance]] — COMPLETO (commit 2fb7672)
 
 ### Pendentes
-1. ⏳ [[todo-part8-gdpr-compliance|Part 8: GDPR Compliance]] — Delete cascata (PG + CH + Redis) + export data
+1. ⏳ [[todo-ci-cd-pipeline|CI/CD Pipeline]] — GitHub Actions quality gates
 5. ✅ [[todo-part6-chaos-engineering|Part 6: Chaos Engineering]] — COMPLETO (commit d069815)
 
 ### Próximo: Part 7 — Regression Tests
